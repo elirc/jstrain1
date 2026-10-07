@@ -20,4 +20,6 @@ The fixture returns distinct role rows, freezes the caller input, and checks tha
 
 ## Astra execution evidence
 
-The captured focused production-source suite executed 4 tests: all passed, zero failed and zero skipped. Read the [captured output](evidence/crud-b03-astra-runtime.log) and [exact command and limits](evidence/results.json). Earlier check records remain preserved in the workspace.
+The captured focused production-source suite executed 4 tests: all passed, zero failed and zero skipped. The [exact command and limits](evidence/results.json) are recorded. That JSON names a log file, `crud-b03-astra-runtime.log`, but the log was not committed to this repository, so `results.json` is the only stored evidence.
+
+*Re-run, 2026-10-06 (fresh clone, Node 22.16, no `npm install`):* 4 of 4 passed. The same review found that `createTenantUser` (line 64) never received the normalization, so duplicate IDs still return 400 on the create path. [05-PRACTICE](05-PRACTICE.md) exercise 7 reproduces this red, then green.
